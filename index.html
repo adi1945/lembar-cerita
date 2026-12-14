@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lembar Cerita – Buat Buku Aktivitas Anak 100 Halaman dalam 1 Menit</title>
+<meta name="description" content="Aplikasi Android pembuat buku aktivitas anak: cover otomatis, 9 jenis soal, kunci jawaban, siap cetak A4 dan simpan PDF. Tanpa internet.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--blue:#2563eb;--blue-d:#1e40af;--yellow:#fbbf24;--yellow-d:#d99a06;--green:#16a34a;--green-l:#dcfce7;--ink:#1e293b;--soft:#f1f6ff;--r:22px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Nunito,system-ui,sans-serif;color:var(--ink);background:#fff;line-height:1.55;overflow-x:hidden}
+h1,h2,h3,.brand{font-family:"Baloo 2",Nunito,system-ui,sans-serif;line-height:1.1}
+img{max-width:100%;display:block}
+a{color:inherit}
+.wrap{max-width:1100px;margin:0 auto;padding:0 20px}
+section{padding:72px 0}
+.btn{display:inline-flex;align-items:center;gap:10px;font:800 1.05rem Nunito,sans-serif;text-decoration:none;padding:15px 28px;border-radius:999px;border:3px solid var(--ink);box-shadow:0 5px 0 var(--ink);transition:.15s;cursor:pointer}
+.btn:active{transform:translateY(4px);box-shadow:0 1px 0 var(--ink)}
+.btn.y{background:var(--yellow);color:var(--ink)}
+.btn.g{background:#fff;color:var(--ink)}
+.btn.b{background:var(--blue);color:#fff}
+
+/* nav */
+nav{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);border-bottom:2px solid #e6eefc}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:76px}
+.brand{font-size:2.1rem;font-weight:800;color:var(--blue);text-decoration:none;display:flex;flex-direction:column;align-items:flex-start;line-height:1}
+.brand .by{font:800 .72rem Nunito,sans-serif;letter-spacing:.3px;margin-top:2px}
+.by i{font-style:normal}.by i:nth-child(1){color:var(--blue)}.by i:nth-child(2){color:var(--yellow-d)}.by i:nth-child(3){color:var(--green)}
+.brand small{display:inline-block;background:var(--yellow);color:var(--ink);font-size:1rem;padding:2px 9px;border-radius:8px;transform:rotate(-5deg);margin-left:4px;vertical-align:middle}
+nav ul{display:flex;gap:26px;list-style:none;font-weight:800}
+nav ul a{text-decoration:none}nav ul a:hover{color:var(--blue)}
+nav .btn{padding:8px 18px;font-size:.95rem;box-shadow:0 3px 0 var(--ink)}
+
+/* hero */
+.hero{background:linear-gradient(160deg,#dbeafe 0%,#eff6ff 45%,#fef9c3 100%);position:relative;overflow:hidden;padding:64px 0 90px}
+.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
+.chip{display:inline-block;background:#fff;border:2px solid var(--ink);border-radius:999px;padding:5px 16px;font-weight:800;font-size:.9rem;margin-bottom:18px}
+.hero h1{font-size:clamp(2.6rem,6vw,4.4rem);font-weight:800;color:var(--blue);-webkit-text-stroke:0;text-shadow:3px 3px 0 #fff,5px 5px 0 var(--yellow)}
+.hero h1 em{font-style:normal;color:var(--green)}
+.hero p.lead{font-size:1.2rem;margin:20px 0 28px;max-width:520px}
+.cta{display:flex;gap:14px;flex-wrap:wrap}
+.meta{margin-top:20px;font-size:.92rem;font-weight:700;color:#475569}
+.hero .wrap,.final .wrap{position:relative;z-index:1}
+.float{position:absolute;pointer-events:none;z-index:0;opacity:.9;animation:bob 5s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-14px) rotate(4deg)}}
+
+.hfish{display:inline-block;width:130px;vertical-align:middle;margin-left:8px;animation:bob 4s ease-in-out infinite;text-shadow:none}
+@media(max-width:860px){.hfish{width:105px}}
+.pets{display:flex;gap:6px;align-items:center;margin-left:6px}
+.pets img{width:64px;animation:bob 4s ease-in-out infinite}
+.pets img:nth-child(2){animation-delay:1.2s}
+@media(max-width:860px){.pets img{width:44px}.pets{margin-left:0}}
+.zoo{display:flex;gap:14px;align-items:flex-end;margin-top:26px;flex-wrap:wrap}
+.zoo img{width:76px;animation:bob 4s ease-in-out infinite;filter:drop-shadow(0 6px 0 rgba(30,64,175,.12))}
+.zoo img:nth-child(2){animation-delay:.8s;width:84px}.zoo img:nth-child(3){animation-delay:1.6s}.zoo img:nth-child(4){animation-delay:2.4s;width:84px}.zoo img:nth-child(5){animation-delay:3.2s}
+@media(max-width:860px){.zoo{justify-content:center}.zoo img{width:58px!important}}
+
+/* phone */
+.phone{width:290px;margin:0 auto;border:10px solid var(--ink);border-radius:38px;background:#fff;box-shadow:0 30px 60px rgba(30,64,175,.3);transform:rotate(3deg);overflow:hidden}
+.phone .bar{background:var(--blue);color:#fff;font:800 1.15rem "Baloo 2";text-align:center;padding:12px 0 8px}
+.phone .bar small{background:var(--yellow);color:var(--ink);padding:0 7px;border-radius:6px;font-size:.7rem;margin-left:3px;display:inline-block;transform:rotate(-4deg)}
+.paper{margin:14px;border:3px dashed var(--blue);border-radius:14px;padding:12px;text-align:center;background:#fffdf3}
+.paper h4{font:800 1rem "Baloo 2";color:var(--green)}
+.paper img{width:150px;margin:6px auto}
+.dots{display:flex;gap:6px;justify-content:center;margin:6px 0 10px}
+.dots span{padding:3px 9px;border-radius:99px;font-weight:800;font-size:.7rem;border:2px solid var(--ink)}
+.dots .a{background:var(--green-l)}.dots .b{background:var(--yellow)}.dots .c{background:#fff}
+.fakebtn{background:var(--yellow);border:2px solid var(--ink);border-radius:99px;font-weight:800;font-size:.85rem;padding:7px;margin:0 14px 16px;text-align:center}
+
+/* stats */
+.stats{background:var(--blue);color:#fff;padding:30px 0}
+.stats .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;text-align:center}
+.stats b{font:800 2.4rem "Baloo 2";display:block;color:var(--yellow)}
+.stats span{font-weight:700;font-size:.95rem}
+
+h2.title{font-size:clamp(2rem,4vw,2.9rem);text-align:center;color:var(--blue)}
+h2.title mark{background:var(--yellow);color:var(--ink);padding:0 10px;border-radius:10px;display:inline-block;transform:rotate(-2deg)}
+p.sub{text-align:center;max-width:620px;margin:14px auto 44px;font-size:1.1rem;color:#475569}
+
+/* features */
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.card{background:#fff;border:3px solid var(--ink);border-radius:var(--r);padding:26px;box-shadow:0 6px 0 var(--ink)}
+.card .ic{width:56px;height:56px;border-radius:16px;display:grid;place-items:center;font-size:1.7rem;margin-bottom:14px;border:3px solid var(--ink)}
+.card:nth-child(3n+1) .ic{background:#bfdbfe}.card:nth-child(3n+2) .ic{background:#fde68a}.card:nth-child(3n) .ic{background:#bbf7d0}
+.card h3{font-size:1.35rem;margin-bottom:6px}
+.card p{font-size:.98rem;color:#475569}
+
+/* steps */
+.steps{background:var(--soft)}
+.steps ol{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:26px;counter-reset:s}
+.steps li{counter-increment:s;background:#fff;border-radius:var(--r);padding:30px 24px 24px;position:relative;border:3px solid var(--ink)}
+.steps li::before{content:counter(s);position:absolute;top:-22px;left:22px;width:46px;height:46px;border-radius:50%;background:var(--green);color:#fff;font:800 1.5rem "Baloo 2";display:grid;place-items:center;border:3px solid var(--ink)}
+.steps h3{font-size:1.3rem;margin-bottom:6px}
+
+/* gallery */
+.themes{display:grid;grid-template-columns:repeat(6,1fr);gap:14px}
+.theme{background:#fff;border:3px solid var(--ink);border-radius:20px;text-align:center;padding:14px 8px 12px;box-shadow:0 5px 0 var(--ink);transition:.2s}
+.theme:hover{transform:translateY(-6px) rotate(-2deg)}
+.theme img{height:96px;margin:0 auto 8px;object-fit:contain}
+.theme b{font:800 1.05rem "Baloo 2"}
+.marq{display:flex;gap:18px;justify-content:center;flex-wrap:wrap;margin-top:34px}
+.marq img{height:84px;filter:drop-shadow(0 4px 0 rgba(0,0,0,.12))}
+
+/* activities */
+.act{background:linear-gradient(180deg,#fff,#fefce8)}
+.acts{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;max-width:880px;margin:0 auto}
+.acts div{display:flex;gap:12px;align-items:center;background:#fff;border:2.5px solid var(--ink);border-radius:16px;padding:14px 16px;font-weight:800}
+.acts i{font-style:normal;font-size:1.5rem}
+.levels{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;margin-top:34px}
+.lv{border:3px solid var(--ink);border-radius:18px;padding:14px 26px;font-weight:800;text-align:center}
+.lv small{display:block;font-weight:700;color:#475569}
+.lv:nth-child(1){background:#bbf7d0}.lv:nth-child(2){background:#fde68a}.lv:nth-child(3){background:#fecaca}
+
+/* compare */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:34px;align-items:center}
+.split img.big{max-height:340px;margin:0 auto}
+.check{list-style:none;margin-top:18px}
+.check li{padding-left:36px;position:relative;margin:10px 0;font-weight:700}
+.check li::before{content:"✓";position:absolute;left:0;top:-1px;width:26px;height:26px;border-radius:50%;background:var(--green);color:#fff;display:grid;place-items:center;font-size:.9rem;border:2px solid var(--ink)}
+
+
+/* harga */
+.price{background:linear-gradient(160deg,#fef9c3,#dbeafe)}
+.pbox{max-width:560px;margin:0 auto;background:#fff;border:4px solid var(--ink);border-radius:28px;box-shadow:0 9px 0 var(--ink);text-align:center;padding:34px 28px;position:relative}
+.pbox .tag{position:absolute;top:-18px;left:50%;transform:translateX(-50%) rotate(-3deg);background:var(--green);color:#fff;font:800 1rem "Baloo 2";padding:4px 18px;border-radius:99px;border:3px solid var(--ink);white-space:nowrap}
+.pbox .old{font:800 4.2rem "Baloo 2";color:var(--blue);line-height:1;margin-top:8px}
+.pbox .old span{text-decoration:line-through;text-decoration-color:#dc2626;text-decoration-thickness:6px}
+.pbox .old sup{font-size:1.6rem;vertical-align:top;margin-right:4px}
+.pbox .amt{font:800 4.2rem "Baloo 2";color:var(--green);line-height:1;margin-top:6px}
+.pbox .amt sup{font-size:1.6rem;vertical-align:top;margin-right:4px}
+.pbox .once{font-weight:800;color:#475569;margin:4px 0 18px}
+.pbox .check{text-align:left;max-width:380px;margin:0 auto 26px}
+
+.price{position:relative;overflow:hidden}
+.price .wrap{position:relative;z-index:1}
+.price .float{width:96px;opacity:1}
+.pbox .amt{display:inline-block;animation:bob2 2.6s ease-in-out infinite;text-shadow:0 5px 0 rgba(22,163,74,.2)}
+@keyframes bob2{0%,100%{transform:translateY(0) rotate(-1.5deg)}50%{transform:translateY(-12px) rotate(1.5deg) scale(1.05)}}
+@media(max-width:860px){.price{padding-bottom:110px}.price .float{display:block!important;width:58px;top:auto!important;bottom:14px!important;right:auto!important}.price .float:nth-child(1){left:4%!important}.price .float:nth-child(2){left:24%!important}.price .float:nth-child(3){left:44%!important}.price .float:nth-child(4){left:64%!important}.price .float:nth-child(5){left:82%!important}}
+
+/* faq */
+.faq{max-width:760px;margin:0 auto}
+details{background:#fff;border:3px solid var(--ink);border-radius:16px;padding:16px 20px;margin-bottom:12px}
+summary{font-weight:800;cursor:pointer;font-size:1.05rem}
+details p{margin-top:10px;color:#475569}
+
+/* final */
+.final{background:var(--blue);color:#fff;text-align:center;position:relative;overflow:hidden}
+.final h2{font-size:clamp(2rem,5vw,3.2rem)}
+.final p{max-width:540px;margin:14px auto 28px;font-size:1.1rem}
+footer{background:var(--ink);color:#cbd5e1;text-align:center;padding:28px 20px;font-weight:700}
+footer b span:nth-child(1){color:#60a5fa}footer b span:nth-child(2){color:var(--yellow)}footer b span:nth-child(3){color:#4ade80}
+
+@media(max-width:860px){
+ nav ul{display:none}
+ .hero .wrap,.split{grid-template-columns:1fr}
+ .hero{padding-top:36px}
+ .float{display:none}
+ .phone{margin-top:20px}
+ .grid3,.steps ol,.acts{grid-template-columns:1fr}
+ .themes{grid-template-columns:repeat(3,1fr)}
+ .stats .wrap{grid-template-columns:repeat(2,1fr)}
+ section{padding:54px 0}
+}
+</style>
+</head>
+<body>
+
+<nav><div class="wrap">
+ <a class="brand" href="#"><span>Lembar<small>Cerita</small></span><span class="by"><i>Smart</i><i>Digi</i><i>Firdaus</i></span></a>
+ <ul><li><a href="#fitur">Fitur</a></li><li><a href="#cara">Cara Pakai</a></li><li><a href="#tema">Tema</a></li><li><a href="#harga">Harga</a></li><li><a href="#faq">Tanya Jawab</a></li></ul>
+ <a class="btn y buy" href="#">Beli</a>
+</div></nav>
+
+<header class="hero">
+ <img class="float" src="img/laut_clownfish.webp" alt="" style="width:90px;left:3%;top:18%">
+ <img class="float" src="img/kendaraan_hot_air_balloon.webp" alt="" style="width:100px;right:4%;top:6%;animation-delay:1s">
+ <img class="float" src="img/buah_apple.webp" alt="" style="width:70px;left:46%;bottom:5%;animation-delay:2s">
+ <div class="wrap">
+  <div>
+   <span class="chip">📚 Aplikasi Android untuk guru, orang tua &amp; penjual</span>
+   <h1>Buku aktivitas anak <em>100 halaman</em> dalam 1 menit <img class="hfish" src="img/laut_clownfish.webp" alt=""></h1>
+   <p class="lead">Pilih tema, tekan satu tombol. Lembar Cerita menyusun cover, soal seru, dan kunci jawaban otomatis, lalu siap dicetak A4 atau disimpan sebagai PDF.</p>
+   <div class="cta">
+    <a class="btn y buy" href="#">🛒 Beli Sekarang</a>
+    <a class="btn g" href="#cara">Lihat cara pakai</a>
+    <div class="pets"><img src="img/laut_dolphin.webp" alt=""><img src="img/kebun_elephant.webp" alt=""></div>
+   </div>
+   <p class="meta">Android 8.0+ · Tanpa internet · <b><s style="color:#94a3b8">Rp99.000</s> Rp45.000 sekali bayar</b> · Hak jual 100% untuk Anda</p>
+   <div class="zoo">
+    <img src="img/laut_octopus.webp" alt=""><img src="img/kebun_lion.webp" alt="">
+   </div>
+
+  </div>
+  <div>
+   <div class="phone">
+    <div class="bar">Lembar<small>Cerita</small></div>
+    <div class="paper">
+     <h4>3. Ayo Mewarnai!</h4>
+     <img src="img/kebun_line_elephant.webp" alt="Gambar gajah untuk diwarnai">
+     <div class="dots"><span class="a">Mudah</span><span class="b">Sedang</span><span class="c">Sulit</span></div>
+    </div>
+    <div class="fakebtn">Buat paket 100 halaman</div>
+   </div>
+  </div>
+ </div>
+</header>
+
+<div class="stats"><div class="wrap">
+ <div><b>600+</b><span>gambar kartun</span></div>
+ <div><b>6</b><span>tema pilihan</span></div>
+ <div><b>9</b><span>jenis aktivitas</span></div>
+ <div><b>200</b><span>halaman maksimal</span></div>
+</div></div>
+
+<section id="fitur"><div class="wrap">
+ <h2 class="title">Semua yang kamu butuh, <mark>sudah ada</mark></h2>
+ <p class="sub">Dari cover sampai kunci jawaban, tidak perlu desain atau mengetik soal satu per satu.</p>
+ <div class="grid3">
+  <div class="card"><div class="ic">🎨</div><h3>Cover otomatis</h3><p>Pilih gaya cover, isi nama anak atau nama sekolah/toko. Cover langsung tersusun rapi.</p></div>
+  <div class="card"><div class="ic">🧩</div><h3>9 jenis soal</h3><p>Hitung &amp; lingkari, labirin, mencocokkan, mewarnai, sambung titik, cari yang beda, menggunting, tambah &amp; kurang, menjiplak.</p></div>
+  <div class="card"><div class="ic">🔑</div><h3>Kunci jawaban</h3><p>Halaman jawaban dibuat otomatis, bernomor sesuai nomor soal, jadi mudah dikoreksi.</p></div>
+  <div class="card"><div class="ic">🎲</div><h3>Soal selalu acak</h3><p>Setiap tombol ditekan, isi dan pola soal berbeda. Tiap buku terasa baru.</p></div>
+  <div class="card"><div class="ic">📈</div><h3>3 tingkat kesulitan</h3><p>Mudah (3-5 tahun), Sedang (5-7 tahun), Sulit (7-9 tahun). Tingkat menentukan usia, tinggal pilih.</p></div>
+  <div class="card"><div class="ic">🖨️</div><h3>Siap cetak A4</h3><p>Ukuran halaman pas A4. Simpan sebagai PDF lewat menu cetak Android, lalu kirim atau cetak.</p></div>
+ </div>
+</div></section>
+
+<section class="steps" id="cara"><div class="wrap">
+ <h2 class="title">Cuma <mark>3 langkah</mark></h2>
+ <p class="sub">Tidak perlu belajar. Anak TK pun bisa memilih gambarnya.</p>
+ <ol>
+  <li><h3>Pilih tema &amp; gaya</h3><p>Laut, kebun binatang, kendaraan, olahraga, sekolah, atau buah. Tentukan juga tingkat kesulitan.</p></li>
+  <li><h3>Atur jumlah halaman</h3><p>Isi jumlah halaman aktivitas, misalnya 10. Cover, halaman "Buku ini milik", dan kunci jawaban ditambahkan otomatis.</p></li>
+  <li><h3>Tekan, lalu simpan PDF</h3><p>Pratinjau muncul dalam hitungan detik. Pilih "Simpan sebagai PDF" atau langsung cetak.</p></li>
+ </ol>
+</div></section>
+
+<section id="tema"><div class="wrap">
+ <h2 class="title">6 tema, <mark>ratusan gambar</mark></h2>
+ <p class="sub">Gambar kartun berwarna cerah untuk soal, dan versi garis tebal untuk diwarnai.</p>
+ <div class="themes">
+  <div class="theme"><img src="img/laut_dolphin.webp" alt="" loading="lazy"><b>Laut</b></div>
+  <div class="theme"><img src="img/kebun_giraffe.webp" alt="" loading="lazy"><b>Kebun Binatang</b></div>
+  <div class="theme"><img src="img/kendaraan_fire_truck.webp" alt="" loading="lazy"><b>Kendaraan</b></div>
+  <div class="theme"><img src="img/olahraga_basketball.webp" alt="" loading="lazy"><b>Olahraga</b></div>
+  <div class="theme"><img src="img/sekolah_backpack.webp" alt="" loading="lazy"><b>Sekolah</b></div>
+  <div class="theme"><img src="img/buah_banana.webp" alt="" loading="lazy"><b>Buah &amp; Sayur</b></div>
+ </div>
+ <div class="marq">
+  <img src="img/laut_octopus.webp" alt="" loading="lazy"><img src="img/kebun_lion.webp" alt="" loading="lazy"><img src="img/kendaraan_airplane.webp" alt="" loading="lazy"><img src="img/laut_crab.webp" alt="" loading="lazy"><img src="img/kebun_panda.webp" alt="" loading="lazy"><img src="img/sekolah_colored_pencils.webp" alt="" loading="lazy"><img src="img/laut_lighthouse.webp" alt="" loading="lazy"><img src="img/sekolah_open_book.webp" alt="" loading="lazy">
+ </div>
+</div></section>
+
+<section class="act"><div class="wrap">
+ <h2 class="title">Aktivitas yang <mark>melatih</mark> banyak hal</h2>
+ <p class="sub">Berhitung, motorik halus, logika, dan fokus. Dalam satu buku, semua jenis muncul bergantian.</p>
+ <div class="acts">
+  <div><i>🔢</i>Hitung &amp; Lingkari</div><div><i>🌀</i>Labirin</div><div><i>🔗</i>Mencocokkan</div>
+  <div><i>🖍️</i>Ayo Mewarnai</div><div><i>⚫</i>Sambungkan Titik</div><div><i>🔍</i>Cari yang Beda</div>
+  <div><i>✂️</i>Menggunting</div><div><i>➕</i>Tambah &amp; Kurang</div><div><i>✏️</i>Menjiplak</div>
+ </div>
+ <div class="levels">
+  <div class="lv">Mudah<small>3-5 tahun</small></div><div class="lv">Sedang<small>5-7 tahun</small></div><div class="lv">Sulit<small>7-9 tahun</small></div>
+ </div>
+</div></section>
+
+<section><div class="wrap split">
+ <img class="big" src="img/laut_clownfish.webp" alt="Ikan badut" loading="lazy">
+ <div>
+  <h2 class="title" style="text-align:left">Cocok untuk <mark>siapa saja</mark></h2>
+  <ul class="check">
+   <li>Guru TK/PAUD yang butuh lembar kerja tiap pekan</li>
+   <li>Orang tua yang ingin kegiatan di rumah tanpa layar</li>
+   <li>Penjual buku aktivitas dan produk digital</li>
+   <li>Sekolah, TPA, dan bimbel yang ingin buku bernama sendiri</li>
+  </ul>
+ </div>
+</div></section>
+
+<section class="price" id="harga">
+ <img class="float" src="img/laut_clownfish.webp" alt="" style="left:5%;top:90px">
+ <img class="float" src="img/kebun_panda.webp" alt="" style="right:5%;top:60px;animation-delay:1s">
+ <img class="float" src="img/laut_octopus.webp" alt="" style="left:9%;bottom:50px;animation-delay:2s">
+ <img class="float" src="img/kebun_giraffe.webp" alt="" style="right:8%;bottom:40px;animation-delay:.5s">
+ <img class="float" src="img/laut_dolphin.webp" alt="" style="left:44%;top:14px;width:70px;animation-delay:1.5s">
+<div class="wrap">
+ <h2 class="title">Satu kali bayar, <mark>dipakai selamanya</mark></h2>
+ <p class="sub">Tanpa langganan bulanan. Buat dan jual buku sebanyak yang kamu mau.</p>
+ <div class="pbox">
+  <span class="tag">Hak jual 100% untuk Anda</span>
+  <div class="old"><sup>Rp</sup><span>99.000</span></div>
+  <div class="amt"><sup>Rp</sup>45.000</div>
+  <p class="once">Beli satu kali saja</p>
+  <ul class="check">
+   <li>Hak akses jual 100% untuk Anda</li>
+   <li>Seluruh keuntungan penjualan buku milik Anda</li>
+   <li>Cover, soal, dan kunci jawaban tanpa batas</li>
+   <li>Nama sekolah/toko Anda di cover</li>
+  </ul>
+  <a class="btn y buy" href="#">🛒 Beli Sekarang Rp45.000</a>
+ </div>
+</div></section>
+
+<section class="steps" id="faq"><div class="wrap">
+ <h2 class="title">Tanya <mark>jawab</mark></h2>
+ <p class="sub"></p>
+ <div class="faq">
+  <details><summary>Perlu internet?</summary><p>Tidak. Gambar dan pembuat soal sudah ada di dalam aplikasi, jadi bisa dipakai tanpa koneksi.</p></details>
+  <details><summary>Bagaimana cara memasang APK?</summary><p>Setelah pembayaran, kamu menerima file APK. Buka file itu, lalu izinkan pemasangan dari sumber ini jika Android memintanya. Setelah itu aplikasi muncul di layar utama.</p></details>
+  <details><summary>Berapa jumlah halaman yang dihasilkan?</summary><p>Jumlah yang kamu isi adalah halaman aktivitas. Total buku ditambah cover, halaman "Buku ini milik", dan 1 halaman kunci jawaban untuk tiap 10 soal. Contoh: 10 aktivitas menjadi 13 halaman.</p></details>
+  <details><summary>Bagaimana menyimpan sebagai PDF?</summary><p>Tekan tombol buat paket, lalu di jendela cetak Android pilih "Simpan sebagai PDF". File bisa dikirim lewat WhatsApp atau dicetak.</p></details>
+  <details><summary>Apakah nama saya muncul di halaman buku?</summary><p>Tidak. Identitas aplikasi hanya tampil di aplikasi, bukan di halaman buku, sehingga buku bisa kamu pakai atau jual dengan nama sendiri. Kamu bisa mengisi nama sekolah atau toko di cover.</p></details>
+ </div>
+</div></section>
+
+<section class="final"><div class="wrap">
+ <img class="float" src="img/kebun_elephant.webp" alt="" style="width:110px;left:4%;bottom:10%">
+ <img class="float" src="img/laut_dolphin.webp" alt="" style="width:110px;right:5%;top:12%;animation-delay:1.5s">
+ <h2>Siap bikin buku aktivitas pertamamu?</h2>
+ <p>Cukup Rp45.000 <s style="opacity:.7">Rp99.000</s> sekali bayar, hak jual 100% untuk Anda.</p>
+ <a class="btn y buy" href="#">🛒 Beli Rp45.000</a>
+</div></section>
+
+<footer>
+ <p><b><span>Smart</span><span>Digi</span><span>Firdaus</span></b></p>
+ <p style="font-weight:600;font-size:.9rem;margin-top:4px">Lembar Cerita · Buku aktivitas anak otomatis</p>
+</footer>
+<script>
+// Link checkout produk di Scalev (semua tombol "Beli sekarang" mengarah ke sini)
+const LYNK_URL='https://smartdigifirdaus.myscalev.com/p/lembar-cerita-aplikasi-buku-aktivitas-anak-100-halaman-sekali-bayar-hak-jual-100';
+document.querySelectorAll('a.buy').forEach(a=>{
+ if(LYNK_URL){a.href=LYNK_URL;a.target='_blank';a.rel='noopener'}
+ else{a.addEventListener('click',e=>{e.preventDefault();alert('Pembelian segera dibuka. Silakan kembali lagi nanti.')})}
+});
+</script>
+</body>
+</html>
